@@ -2,11 +2,14 @@
 
 ## Unreleased
 
+## 0.1.3
+
 ### Changed
 
 - The TypeScript client sends its token to the network door as the WebSocket subprotocol `visor-token.<token>`,
   out of the URL, where it ended up in browser histories and server logs. With a Visor older than 3.5.0 it falls
   back to `?token=`.
+- A pair's `look` carries the lenses the wearer chose in Visor, over Meta's record.
 
 ## 0.1.2
 
