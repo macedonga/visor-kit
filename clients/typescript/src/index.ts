@@ -54,6 +54,14 @@ interface Stream {
 
 const GONE: Failure = { code: "visor_gone", message: "The connection to Visor broke." };
 
+/** `socket` once it opens, or null when it fails first. */
+function opened(socket: WebSocket): Promise<WebSocket | null> {
+  return new Promise((resolve) => {
+    socket.addEventListener("open", () => resolve(socket), { once: true });
+    socket.addEventListener("error", () => resolve(null), { once: true });
+  });
+}
+
 /** How messages travel between a client and Visor: whole JSON-RPC messages, in order, both ways. */
 export interface Transport {
   send(message: string): void;
@@ -103,11 +111,12 @@ export class Visor {
 
   /** Connects to `url`, such as `ws://127.0.0.1:7333/rpc`, with a client's `token`, and says hello. */
   static async connect(url: string, token: string): Promise<Visor> {
-    const socket = new WebSocket(`${url}?token=${encodeURIComponent(token)}`);
-    await new Promise<void>((resolve, reject) => {
-      socket.addEventListener("open", () => resolve(), { once: true });
-      socket.addEventListener("error", () => reject(new VisorError(GONE)), { once: true });
-    });
+    // The token goes as a subprotocol, not in the URL, where it would end up in histories and logs. A Visor older
+    // than 3.5.0 refuses that socket, and gets ?token= instead.
+    const socket =
+      (await opened(new WebSocket(url, ["visor-kit", `visor-token.${token}`]))) ??
+      (await opened(new WebSocket(`${url}?token=${encodeURIComponent(token)}`)));
+    if (socket === null) throw new VisorError(GONE);
     return Visor.over(new SocketTransport(socket), "typescript");
   }
 
