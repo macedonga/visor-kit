@@ -18,7 +18,10 @@ public class GlassesPair @KitInternal constructor(
     public val product: Int? = null,
     /** True for glasses with a display. Null until Visor has seen the pair connected. */
     public val display: Boolean? = null,
-    /** How the pair looks, from Meta's record of its serial. Null until Visor has asked Meta. */
+    /**
+     * How the pair looks, from Meta's record of its serial, with the lenses the wearer chose in Visor. Null until Visor
+     * has asked Meta.
+     */
     public val look: GlassesLook? = null,
     /** The battery, from 0 to 100, when Visor last heard from the pair. */
     public val battery: Int? = null,
