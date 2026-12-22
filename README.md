@@ -170,7 +170,7 @@ are in [Testing](https://visor.macedonga.com/developers/docs/testing/).
 | `com.macedonga.visor:kit-testing` | `FakeVisor` for an app's tests, with the Display preview. |
 | `com.macedonga.visor:kit-fake` | `FakeVisor` in plain Kotlin, for JVM tests and tools. |
 | `com.macedonga.visor:kit-server` | The server engine Visor and FakeVisor share. |
-| `com.macedonga.visor:kit-protocol` | The wire contract, for JVM tools and for Visor itself. |
+| `com.macedonga.visor:kit-protocol` | The wire contract, for JVM tools and for Visor itself, on Android and iOS. |
 | `visor` | The command for your computer, on the [releases](https://github.com/macedonga/visor-kit/releases) page. |
 | [`visor-kit` for TypeScript](clients/typescript) | For browsers, Node and web apps on the Display. |
 | [`visor-kit` for Python](clients/python) | For scripts, over adb or the network. |

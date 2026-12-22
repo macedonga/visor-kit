@@ -1,5 +1,5 @@
 plugins {
-    id("kit.jvm.library")
+    id("kit.kmp.library")
     id("kit.publish")
 }
 
@@ -7,9 +7,9 @@ description = "The VDK's server engine: it routes apps' calls, streams and feeds
 
 kotlin {
     compilerOptions { optIn.add("com.macedonga.visor.kit.protocol.KitInternal") }
-}
 
-dependencies {
-    api(project(":kit-protocol"))
-    api(libs.kotlinx.coroutines.core)
+    sourceSets.commonMain.dependencies {
+        api(project(":kit-protocol"))
+        api(libs.kotlinx.coroutines.core)
+    }
 }

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Changed
+
+- `kit-protocol` and `kit-server` are Kotlin Multiplatform, with iOS targets (`iosArm64`, `iosSimulatorArm64`) next
+  to the JVM one, so Visor on an iPhone serves the same contract. JVM and Android builds get the same classes under
+  the same coordinates.
+
 ## 0.1.3
 
 ### Changed

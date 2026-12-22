@@ -1,6 +1,7 @@
 import com.vanniktech.maven.publish.AndroidSingleVariantLibrary
 import com.vanniktech.maven.publish.JavadocJar
 import com.vanniktech.maven.publish.KotlinJvm
+import com.vanniktech.maven.publish.KotlinMultiplatform
 import com.vanniktech.maven.publish.SourcesJar
 
 plugins {
@@ -15,6 +16,10 @@ mavenPublishing {
     val javadoc = JavadocJar.Dokka("dokkaGeneratePublicationHtml")
     pluginManager.withPlugin("org.jetbrains.kotlin.jvm") {
         configure(KotlinJvm(javadocJar = javadoc, sourcesJar = SourcesJar.Sources()))
+    }
+    // Gradle's module metadata hands a JVM or Android build the jvm variant under the same coordinates.
+    pluginManager.withPlugin("org.jetbrains.kotlin.multiplatform") {
+        configure(KotlinMultiplatform(javadocJar = javadoc, sourcesJar = SourcesJar.Sources()))
     }
     pluginManager.withPlugin("com.android.library") {
         configure(AndroidSingleVariantLibrary(javadocJar = javadoc, sourcesJar = SourcesJar.Sources(), variant = "release"))

@@ -6,10 +6,11 @@ Visor: their state, camera and captures, the Neural Band, and the Display. Visor
 
 ## Modules
 
-- `protocol` (`kit-protocol`, JVM): the wire contract. Every method, topic, feed, type and error code, in
+- `protocol` (`kit-protocol`, Kotlin Multiplatform: JVM and iOS): the wire contract. Every method, topic, feed, type and error code, in
   `Methods`, `Topics`, `Feeds`, `Shell` and `JsonRpc`. Both sides compile against it.
-- `server` (`kit-server`, JVM): the server engine Visor and FakeVisor share: `Dispatcher`, `Routes`, `Gate`,
-  `JsonRpcSession` and `McpAdapter`. `KitException` lives in `kit-protocol`.
+- `server` (`kit-server`, Kotlin Multiplatform: JVM and iOS): the server engine Visor and FakeVisor share: `Dispatcher`,
+  `Routes`, `Gate`, `JsonRpcSession` and `McpAdapter`. `KitException` lives in `kit-protocol`. All their code is in
+  `commonMain`; the ABI dumps are the JVM target's.
 - `android` (`kit`, AAR): the client apps use (`Visor`, `RequestScopes`), the frozen AIDL, and the Android doors
   of the server (`server/`: `KitServer` for binder, `ShellServer` for adb).
 - `fake` (`kit-fake`, JVM): `FakeVisor` and its parts, in plain Kotlin.
