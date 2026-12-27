@@ -31,8 +31,9 @@ public object Methods {
     /**
      * Makes [PairSelection.serial] the active pair: Visor lets go of the pair connected now and connects to it, as when
      * the person picks it on Visor's home. Answers once Visor has switched, before the new pair is connected. Fails
-     * with [ErrorCode.INVALID_PARAMS] and reason `not_found` for a serial Visor has not set up, and with
-     * [ErrorCode.BUSY] while a Live view or an import holds the glasses.
+     * with [ErrorCode.INVALID_PARAMS] and reason `not_found` for a serial Visor has not set up, with
+     * [ErrorCode.BUSY] while a Live view or an import holds the glasses, and with [ErrorCode.NOT_CONNECTED] while the
+     * person has Visor turned off.
      */
     public val GLASSES_SELECT: Method<PairSelection, GlassesPair> = Method(
         "glasses.select", Scope.PAIRS, 1,
@@ -415,7 +416,8 @@ public object Topics {
 
     /**
      * While the app subscribes, the assistant's model may use its [ToolsOffer.tools], and each call comes here. Each
-     * needs a [Methods.ASSISTANT_TOOLS_ANSWER] within 15 seconds. Ends with [ErrorCode.INVALID_PARAMS] when a tool's
+     * needs a [Methods.ASSISTANT_TOOLS_ANSWER] within 15 seconds. The wearer may get their answer sooner; the tool's then comes
+     * to them as a notification. A call that is never answered counts as not confirmed. Ends with [ErrorCode.INVALID_PARAMS] when a tool's
      * name or schema does not fit.
      */
     public val ASSISTANT_TOOLS: Topic<ToolsOffer, ToolCall> = Topic(

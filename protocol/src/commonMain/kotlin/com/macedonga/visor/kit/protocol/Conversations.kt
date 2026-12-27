@@ -30,6 +30,7 @@ public class ToolUse @KitInternal constructor(
     public val server: String,
     /** What it did, in the words the tool reported. */
     public val what: String,
+    /** False when it failed, or never said how it went. A tool that still runs is not listed yet. */
     public val ok: Boolean,
 )
 

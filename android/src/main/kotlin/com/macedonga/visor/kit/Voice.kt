@@ -56,7 +56,8 @@ public class Voice internal constructor(private val visor: Visor) {
 public class Assistant internal constructor(private val visor: Visor) {
     /**
      * Offers the model [tools] while collected, and brings each call of one. Answer each with [answer] or [fail]
-     * within 15 seconds; the model reads the text.
+     * within 15 seconds; the model reads the text. An answer slower than the model's own reaches the wearer as a
+     * notification.
      */
     public fun tools(tools: List<ToolSpec>): Flow<ToolCall> = visor.subscribe(Topics.ASSISTANT_TOOLS, ToolsOffer(tools))
 

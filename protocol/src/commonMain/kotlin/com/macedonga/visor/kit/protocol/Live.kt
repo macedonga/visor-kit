@@ -34,8 +34,9 @@ public object Feeds {
      * the video, and the microphones' audio when asked. While anyone watches, the glasses film and their capture light is on. Each kind starts with a record
      * that configures its decoder, and the video then starts on a keyframe. Ends with [ErrorCode.NOT_CONNECTED], or
      * with [ErrorCode.FAILED] and a reason: `stopped` when the person stops the Live, else why it did not start or
-     * gave up: `in_case`, `wifi_off`, `wifi_direct_denied`, `wifi_busy` (an import holds Wi-Fi), `vpn`, `no_key`,
-     * `join_failed`, `session_failed`, `no_video` or `gave_up`.
+     * gave up: `in_case`, `wifi_off`, `wifi_direct_denied`, `wifi_busy` (an import holds Wi-Fi), `vpn`, `no_key`, `no_network`,
+     * `join_failed`, `session_failed`, `no_video` or `gave_up`, or why the glasses ended it: `too_hot`, `low_battery`,
+     * `folded`, `taken_off` or `stopped_by_wearer`, which older Visors restarted instead.
      */
     public val CAMERA_LIVE: Feed<LiveConfig, LiveHeader> = Feed(
         "camera.live", Scope.CAMERA, 1,
