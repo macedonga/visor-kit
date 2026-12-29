@@ -29,7 +29,7 @@ import subprocess
 
 __all__ = ["Stream", "Visor", "VisorError", "connect_adb", "connect_fake", "connect_network"]
 
-PROTOCOL = 1
+PROTOCOL = 2
 SOCKET = "visor-kit"
 
 # A feed's record is one JSON message, and a keyframe in Base64 runs to megabytes.

@@ -8,7 +8,7 @@ The Android sample: every part of the VDK an app reaches, one tab each, on whate
 | Motion | `glasses.motion` at each rate: the head's pitch, roll and heading from `orientation`, and the three sensors |
 | Camera | `camera.photo`, `camera.video.start` and `stop`, `camera.live` with its sound, `camera.live.photo`, and the captures: `list`, `import`, `available`, `progress`, `imported`, `failed` |
 | Voice | `voice.transcripts`, `voice.speak`, `voice.requests` and `voice.reply`, and an activity started by voice |
-| Assistant | `assistant.tools` and `assistant.tools.answer`, `assistant.turns`, `assistant.history` |
+| Assistant | `assistant.tools` and `assistant.tools.answer`, `assistant.turns`, `assistant.history`, `assistant.listening` |
 | Settings | `settings.list`, `settings.set`, `settings.changes` |
 | Display and band | `display.prompter`, `display.layout` with its clicks and state, the Briefing cards of `Cards.kt`, `notify.post` and `remove`, `band.status`, `band.buzz`, `band.gestures`, `band.motion`. Only for glasses with a display. |
 | Log | Each call and stream, with what Visor answered |

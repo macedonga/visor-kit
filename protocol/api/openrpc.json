@@ -2,7 +2,7 @@
     "openrpc": "1.3.2",
     "info": {
         "title": "Visor Development Kit",
-        "version": "1",
+        "version": "2",
         "description": "Methods marked x-shell are answered only on the adb shell's socket."
     },
     "methods": [
@@ -1196,6 +1196,19 @@
             },
             "x-scope": "conversations",
             "x-since": 1
+        },
+        {
+            "name": "assistant.listening",
+            "summary": "Tells when the glasses' microphone opens and closes for the assistant, never what it hears.",
+            "params": [],
+            "event": {
+                "name": "event",
+                "schema": {
+                    "$ref": "#/components/schemas/Listening"
+                }
+            },
+            "x-scope": "listening",
+            "x-since": 2
         },
         {
             "name": "settings.changes",
@@ -2521,6 +2534,30 @@
                 },
                 "required": [
                     "state",
+                    "time"
+                ]
+            },
+            "Listening": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "open": {
+                        "type": "boolean"
+                    },
+                    "start": {
+                        "type": "string",
+                        "title": "ListeningStart"
+                    },
+                    "time": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "id",
+                    "open",
+                    "start",
                     "time"
                 ]
             },

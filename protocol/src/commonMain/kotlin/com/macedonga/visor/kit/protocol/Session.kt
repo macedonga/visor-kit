@@ -53,6 +53,9 @@ public value class Scope(public val id: String) {
         /** What the wearer asks the assistant and what it answers, kept on the phone. */
         public val CONVERSATIONS: Scope = Scope("conversations")
 
+        /** When the wearer starts and stops talking to the assistant, never what they say. */
+        public val LISTENING: Scope = Scope("listening")
+
         /**
          * The glasses' own protocol messages, sent and read as they are, for research. Visor answers only while its
          * Developer mode is on, and never for the services of the glasses' identity, ownership and updates.

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Added
+
+- `assistant.listening` tells when the glasses' microphone opens and closes for the assistant, and what opened it,
+  never what it hears. It has a scope of its own, `listening`, and needs Visor 4.3.0.
+
 ### Changed
 
 - `kit-protocol` and `kit-server` are Kotlin Multiplatform, with iOS targets (`iosArm64`, `iosSimulatorArm64`) next

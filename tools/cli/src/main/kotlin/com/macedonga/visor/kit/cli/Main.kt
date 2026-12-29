@@ -93,7 +93,7 @@ Commands:
                             visor fake --help says more.
 
 Scopes: state, pairs, inputs, motion, microphone, camera, band, display, voice, assistant, notify, settings,
-conversations, raw.
+conversations, listening, raw.
 
 Options:
   -s SERIAL                 The device, as for adb -s.

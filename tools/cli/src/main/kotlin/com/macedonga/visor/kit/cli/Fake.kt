@@ -11,6 +11,7 @@ import com.macedonga.visor.kit.protocol.Layout
 import com.macedonga.visor.kit.protocol.LayoutNode
 import com.macedonga.visor.kit.protocol.LayoutState
 import com.macedonga.visor.kit.protocol.LayoutVideoState
+import com.macedonga.visor.kit.protocol.ListeningStart
 import com.macedonga.visor.kit.protocol.Scope
 import com.macedonga.visor.kit.protocol.ThermalLevel
 import com.macedonga.visor.kit.server.Caller
@@ -87,6 +88,8 @@ Type here to play the glasses:
   partial TEXT              The text so far of an utterance, for apps that asked for partials.
   tool NAME [JSON]          The assistant calls an app's tool with JSON arguments.
   turn QUESTION / ANSWER    The wearer asks the assistant QUESTION and it answers ANSWER.
+  listen START              The microphone opens for the assistant: wake_word, follow_up, live_ai or other.
+  listen off                It closes.
   click ID                  A tap on an element of the layout on the Display.
   back                      The wearer goes back: the layout on the Display goes.
   video STATE [ERROR]       The layout's video: playing, paused, ended, or failed with an error.
@@ -106,6 +109,7 @@ internal fun fakeShellPort(port: Int): Int = port + 1
 /** `visor fake`: FakeVisor behind the doors Visor opens on a phone, with a console that plays the glasses. */
 internal class FakeServer(private val port: Int, private val lan: Boolean, version: String) {
     private val fake = FakeVisor()
+    private var listening: String? = null
     private val mcp = McpAdapter(fake.dispatcher, "Visor fake", version)
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private val clock = DateTimeFormatter.ofPattern("HH:mm:ss")
@@ -269,6 +273,11 @@ internal class FakeServer(private val port: Int, private val lan: Boolean, versi
             "turn" -> {
                 val (question, answer) = rest.split(" / ", limit = 2).takeIf { it.size == 2 } ?: throw CliError("Type turn QUESTION / ANSWER.")
                 fake.assistant.turn(question.trim(), answer.trim())
+            }
+            "listen" -> {
+                listening?.let(fake.assistant::stopListening)
+                val start = words.getOrNull(1) ?: throw CliError("listen needs what opened the microphone, or off.")
+                listening = if (start == "off") null else fake.assistant.startListening(ListeningStart(start))
             }
             "click" -> fake.display.click(words.getOrNull(1) ?: throw CliError("click needs an element id."))
             "back" -> fake.display.back()

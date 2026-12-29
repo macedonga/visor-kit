@@ -433,6 +433,16 @@ public object Topics {
         Unit.serializer(), AssistantTurn.serializer(),
     )
 
+    /**
+     * The glasses' microphone opening and closing for the assistant, without sound or words: an app can get ready
+     * while the wearer still speaks. Subscribing opens no microphone. A lost connection closes what was open.
+     */
+    public val ASSISTANT_LISTENING: Topic<Unit, Listening> = Topic(
+        "assistant.listening", Scope.LISTENING, 2,
+        "Tells when the glasses' microphone opens and closes for the assistant, never what it hears.",
+        Unit.serializer(), Listening.serializer(),
+    )
+
     /** Each setting the query names, every time its value or its pending state changes. */
     public val SETTINGS_CHANGES: Topic<SettingsQuery, GlassesSetting> = Topic(
         "settings.changes", Scope.SETTINGS, 1,
@@ -454,7 +464,7 @@ public object Topics {
         BAND_STATUS, BAND_GESTURES, BAND_MOTION,
         DISPLAY_LAYOUT_CLICKS, DISPLAY_CARDS_CLICKS, DISPLAY_LAYOUT_STATE, DISPLAY_VIDEO,
         VOICE_REQUESTS, VOICE_TRANSCRIPTS,
-        ASSISTANT_TOOLS, ASSISTANT_TURNS,
+        ASSISTANT_TOOLS, ASSISTANT_TURNS, ASSISTANT_LISTENING,
         SETTINGS_CHANGES,
         RAW_MESSAGES,
     )

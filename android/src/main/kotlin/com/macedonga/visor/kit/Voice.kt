@@ -2,6 +2,7 @@ package com.macedonga.visor.kit
 
 import com.macedonga.visor.kit.protocol.AssistantTurn
 import com.macedonga.visor.kit.protocol.HistoryQuery
+import com.macedonga.visor.kit.protocol.Listening
 import com.macedonga.visor.kit.protocol.Methods
 import com.macedonga.visor.kit.protocol.Notice
 import com.macedonga.visor.kit.protocol.NoticeRemoval
@@ -71,6 +72,13 @@ public class Assistant internal constructor(private val visor: Visor) {
     /** Each question asked of the assistant with its answer, as it is answered. Needs [Scope.CONVERSATIONS]. */
     public val turns: Flow<AssistantTurn>
         get() = visor.subscribe(Topics.ASSISTANT_TURNS, Unit)
+
+    /**
+     * The glasses' microphone opening and closing for the assistant, never what it hears. Needs [Scope.LISTENING].
+     * A Visor older than 4.3.0 does not have it.
+     */
+    public val listening: Flow<Listening>
+        get() = visor.subscribe(Topics.ASSISTANT_LISTENING, Unit)
 
     /** The last [HistoryQuery.DEFAULT_LIMIT] turns kept on the phone, newest first. Needs [Scope.CONVERSATIONS]. */
     public suspend fun history(): List<AssistantTurn> = visor.call(Methods.ASSISTANT_HISTORY, HistoryQuery())

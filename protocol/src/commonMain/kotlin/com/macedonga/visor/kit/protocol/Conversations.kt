@@ -55,6 +55,40 @@ public class AssistantTurn @KitInternal constructor(
     public val tools: List<ToolUse> = emptyList(),
 )
 
+/** What opened the microphone for the assistant. New ones come with new releases. */
+@Serializable
+@JvmInline
+public value class ListeningStart(public val id: String) {
+    override fun toString(): String = id
+
+    public companion object {
+        /** The wearer said the wake word. */
+        public val WAKE_WORD: ListeningStart = ListeningStart("wake_word")
+
+        /** The glasses opened it by themselves after an answer. The wearer may say nothing. */
+        public val FOLLOW_UP: ListeningStart = ListeningStart("follow_up")
+
+        /** A Live AI session, which keeps the microphone open. */
+        public val LIVE_AI: ListeningStart = ListeningStart("live_ai")
+
+        /** Another way, such as a touch, or one the glasses did not name. */
+        public val OTHER: ListeningStart = ListeningStart("other")
+    }
+}
+
+/** The glasses' microphone opened or closed for the assistant. */
+@Poko
+@Serializable
+public class Listening @KitInternal constructor(
+    /** The same when the microphone opens and when it closes. */
+    public val id: String,
+    /** True when it opened, false when it closed. */
+    public val open: Boolean,
+    public val start: ListeningStart,
+    /** In milliseconds since the epoch. */
+    public val time: Long,
+)
+
 /** The params of [Methods.ASSISTANT_HISTORY]. */
 @Poko
 @Serializable

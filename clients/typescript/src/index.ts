@@ -13,7 +13,7 @@ import { GlassesTransport, onGlasses } from "./glasses.js";
 
 export { onGlasses } from "./glasses.js";
 
-export const PROTOCOL = 1;
+export const PROTOCOL = 2;
 
 /** A failure, as the kit sends it. */
 export interface Failure {

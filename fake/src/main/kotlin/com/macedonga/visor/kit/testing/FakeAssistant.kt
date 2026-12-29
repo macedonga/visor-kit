@@ -4,6 +4,8 @@ import com.macedonga.visor.kit.KitException
 import com.macedonga.visor.kit.protocol.AssistantTurn
 import com.macedonga.visor.kit.protocol.ErrorCode
 import com.macedonga.visor.kit.protocol.HistoryQuery
+import com.macedonga.visor.kit.protocol.Listening
+import com.macedonga.visor.kit.protocol.ListeningStart
 import com.macedonga.visor.kit.protocol.Notice
 import com.macedonga.visor.kit.protocol.SpeakRequest
 import com.macedonga.visor.kit.protocol.ToolAnswer
@@ -133,6 +135,26 @@ public class FakeAssistant internal constructor() {
     /** Every turn [turn] made, oldest first. */
     public val history: StateFlow<List<AssistantTurn>> = _history.asStateFlow()
     private val answeredTurns = MutableSharedFlow<AssistantTurn>(extraBufferCapacity = 64)
+
+    private val microphone = MutableSharedFlow<Listening>(extraBufferCapacity = 64)
+
+    /** The glasses open their microphone for the assistant, by [start]. Close it with [stopListening] and the id returned. */
+    public fun startListening(start: ListeningStart): String {
+        val id = "listening-${ids.incrementAndGet()}"
+        opened[id] = start
+        microphone.tryEmit(Listening(id, open = true, start, System.currentTimeMillis()))
+        return id
+    }
+
+    /** The glasses close the microphone [startListening] opened. */
+    public fun stopListening(id: String) {
+        val start = opened.remove(id) ?: return
+        microphone.tryEmit(Listening(id, open = false, start, System.currentTimeMillis()))
+    }
+
+    private val opened = ConcurrentHashMap<String, ListeningStart>()
+
+    internal fun listenings(): Flow<Listening> = microphone
 
     /** The wearer asks [question] and the assistant answers [answer]: apps that watch the turns get it. */
     public fun turn(question: String, answer: String): AssistantTurn {
