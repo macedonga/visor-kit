@@ -12,5 +12,7 @@ description: Voice: questions that name the app, starting the app by a phrase, r
   `VoiceLaunch.request(intent)`.
 - `visor.voice.transcripts(TranscriptRequest { partials = true })` turns what the glasses hear into text; partial
   transcripts replace each other until the finished one.
+- `visor.assistant.listening` tells when the glasses' microphone opens and closes for the assistant, never what it
+  hears, to prepare while the wearer still speaks. It needs the scope `Scope.LISTENING` and Visor 4.3.0.
 
 Details: `read_vdk_doc` with `voice-and-assistant`.
