@@ -49,7 +49,7 @@ const visor =
 | From | Connect with | What it needs |
 |---|---|---|
 | A web app on the Display | `connectGlasses()` | The person allows the app in Visor, Settings > Apps. Until then it rejects with `refused` and reason `not_allowed`. |
-| A program or a page | `connect(url, token)` | A program the person added in Visor, under Settings, Apps, Programs and agents. It holds the scopes they gave it. |
+| A program or a page | `connect(url, token)` | A program the person added in Visor, under Settings, Apps, Programs and agents (on an iPhone, Settings, Programs and agents). It holds the scopes they gave it. |
 | Your computer, with no phone | `connectFake()` | `visor fake` running. |
 
 ## Use it
