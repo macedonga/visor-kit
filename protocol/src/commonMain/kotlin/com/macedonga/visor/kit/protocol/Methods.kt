@@ -369,7 +369,8 @@ public object Topics {
 
     /**
      * The band's gestures, through a session with the Display: the band stays with the Display, which acts on each
-     * gesture too, and nothing shows on its screen. Ends with [ErrorCode.UNSUPPORTED] when no band is paired.
+     * gesture too, and nothing shows on its screen. A band shared with the phone gives them straight to it. Ends with
+     * [ErrorCode.UNSUPPORTED] when no band is paired, and on an iPhone with the reason `not_shared` without sharing.
      */
     public val BAND_GESTURES: Topic<Unit, Gesture> = Topic(
         "band.gestures", Scope.BAND, 1,
