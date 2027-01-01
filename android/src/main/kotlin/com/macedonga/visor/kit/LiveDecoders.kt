@@ -34,9 +34,10 @@ public class LiveVideoDecoder private constructor(
         format.setInteger(MediaFormat.KEY_MAX_WIDTH, MAX_SIDE)
         format.setInteger(MediaFormat.KEY_MAX_HEIGHT, MAX_SIDE)
         format.setInteger(MediaFormat.KEY_MAX_INPUT_SIZE, MAX_INPUT)
-        if (Build.VERSION.SDK_INT >= 30) format.setInteger(MediaFormat.KEY_LOW_LATENCY, 1)
         if (surface == null) format.setInteger(MediaFormat.KEY_COLOR_FORMAT, MediaCodecInfo.CodecCapabilities.COLOR_FormatYUV420Flexible)
         MediaCodec.createDecoderByType(header.codec).apply {
+            // Asked only of a decoder that has it: some refuse the whole configuration otherwise.
+            if (Build.VERSION.SDK_INT >= 30 && quick(header.codec)) format.setInteger(MediaFormat.KEY_LOW_LATENCY, 1)
             configure(format, surface, null, 0)
             start()
             queue(this, config, 0, MediaCodec.BUFFER_FLAG_CODEC_CONFIG)
@@ -60,6 +61,10 @@ public class LiveVideoDecoder private constructor(
     private companion object {
         const val MAX_SIDE = 1920
         const val MAX_INPUT = 4 shl 20
+
+        fun MediaCodec.quick(mime: String): Boolean = runCatching {
+            codecInfo.getCapabilitiesForType(mime).isFeatureSupported(MediaCodecInfo.CodecCapabilities.FEATURE_LowLatency)
+        }.getOrDefault(false)
     }
 }
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- `LiveVideoDecoder` asks for low latency only from a decoder that has it. HiSilicon's refused to start otherwise, and the
+  picture stayed black.
+
 ## 0.2.0
 
 ### Added
