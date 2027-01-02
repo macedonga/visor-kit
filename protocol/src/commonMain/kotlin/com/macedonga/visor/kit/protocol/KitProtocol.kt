@@ -8,7 +8,7 @@ public object KitProtocol {
      * The protocol version this build speaks. Each release that adds a method, a topic or a field raises it by one.
      * It never goes down, and a released version keeps its meaning.
      */
-    public const val VERSION: Int = 2
+    public const val VERSION: Int = 3
 
     /** Visor's package name. */
     public const val VISOR_PACKAGE: String = "com.macedonga.visor"

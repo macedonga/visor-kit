@@ -3,8 +3,10 @@ package com.macedonga.visor.kit.sample
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -14,6 +16,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -67,6 +70,7 @@ private val TOOLS = listOf(
 
 @Composable
 fun AssistantTab(lab: Lab, status: GlassesStatus?) {
+    AskPanel(lab)
     ToolsPanel(lab, status)
     TurnsPanel(lab)
 }
@@ -116,6 +120,31 @@ private fun use(call: ToolCall, status: GlassesStatus?, lab: Lab): String {
             "Noted in VDK Lab."
         }
         else -> "The lab has no tool called ${call.tool}."
+    }
+}
+
+@Composable
+private fun AskPanel(lab: Lab) {
+    var question by remember { mutableStateOf("") }
+    var asking by remember { mutableStateOf(false) }
+    val turns = remember { mutableStateListOf<AssistantTurn>() }
+    Panel("Ask the assistant", trailing = {
+        OutlinedButton({
+            asking = true
+            lab.run("assistant.ask") { v ->
+                try {
+                    val turn = turns.lastOrNull()?.let { v.assistant.ask(question, it.conversation) } ?: v.assistant.ask(question)
+                    turns.add(turn)
+                    question = ""
+                    turn.answer
+                } finally {
+                    asking = false
+                }
+            }
+        }, enabled = question.isNotBlank() && !asking) { Text("Ask") }
+    }) {
+        OutlinedTextField(question, { question = it }, Modifier.fillMaxWidth(), label = { Text("Question") })
+        turns.forEach { Turn(it) }
     }
 }
 

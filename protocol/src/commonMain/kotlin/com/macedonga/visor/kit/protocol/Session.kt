@@ -53,6 +53,9 @@ public value class Scope(public val id: String) {
         /** What the wearer asks the assistant and what it answers, kept on the phone. */
         public val CONVERSATIONS: Scope = Scope("conversations")
 
+        /** Questions of the app's own to the assistant, which may cost the person money and use their tools. */
+        public val QUESTIONS: Scope = Scope("questions")
+
         /** When the wearer starts and stops talking to the assistant, never what they say. */
         public val LISTENING: Scope = Scope("listening")
 

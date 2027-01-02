@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Added
+
+- `assistant.ask` asks the assistant a question of the app's own and returns the answer as text, with the person's model,
+  memories and tools. The glasses say nothing and need not be connected. It has a scope of its own, `questions`, and needs
+  Visor 4.10.0.
+- `InputsRequest.keepTouches` keeps a tap and a hold on the touchpad for the app, so a tap no longer pauses the music
+  while the app listens. Glasses without a display, with Visor 4.10.0 on an Android phone.
+
 ### Fixed
 
 - `LiveVideoDecoder` asks for low latency only from a decoder that has it. HiSilicon's refused to start otherwise, and the

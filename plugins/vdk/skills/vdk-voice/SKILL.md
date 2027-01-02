@@ -14,5 +14,8 @@ description: Voice: questions that name the app, starting the app by a phrase, r
   transcripts replace each other until the finished one.
 - `visor.assistant.listening` tells when the glasses' microphone opens and closes for the assistant, never what it
   hears, to prepare while the wearer still speaks. It needs the scope `Scope.LISTENING` and Visor 4.3.0.
+- `visor.assistant.ask(text)` asks the assistant a question of the app's own and returns the turn with its answer,
+  within about a minute; the glasses say nothing. Pass the turn's `conversation` to go on with it. It needs the scope
+  `Scope.QUESTIONS` and Visor 4.10.0. Each question may cost the person money, so ask only when they do.
 
 Details: `read_vdk_doc` with `voice-and-assistant`.

@@ -32,7 +32,7 @@ public class Glasses internal constructor(private val visor: Visor) {
     public val inputs: Flow<GlassesInput>
         get() = visor.subscribe(Topics.GLASSES_INPUTS, InputsRequest())
 
-    /** [inputs] from the sources [request] names, keeping back for the app when it asks and the Display can. */
+    /** [inputs] from the sources [request] names, keeping back or a tap for the app when it asks and the glasses can. */
     public fun inputs(request: InputsRequest): Flow<GlassesInput> = visor.subscribe(Topics.GLASSES_INPUTS, request)
 
     /** The motion sensors, 30 samples a second, while collected. Needs [Scope.MOTION]. */

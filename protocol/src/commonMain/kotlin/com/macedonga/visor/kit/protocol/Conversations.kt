@@ -19,6 +19,9 @@ public value class TurnSource(public val id: String) {
 
         /** A Live AI session, which sees what the camera sees. */
         public val LIVE_AI: TurnSource = TurnSource("live_ai")
+
+        /** Asked by an app or a program, with [Methods.ASSISTANT_ASK]. */
+        public val APP: TurnSource = TurnSource("app")
     }
 }
 
@@ -54,6 +57,20 @@ public class AssistantTurn @KitInternal constructor(
     public val photo: Boolean = false,
     public val tools: List<ToolUse> = emptyList(),
 )
+
+/** The params of [Methods.ASSISTANT_ASK]. */
+@Poko
+@Serializable
+public class Question @KitInternal constructor(
+    /** What to ask, at most [MAX_LENGTH] characters. */
+    public val text: String,
+    /** The [AssistantTurn.conversation] of an answer the app got, to go on with it; null starts a new one. */
+    public val conversation: String? = null,
+) {
+    public companion object {
+        public const val MAX_LENGTH: Int = 4000
+    }
+}
 
 /** What opened the microphone for the assistant. New ones come with new releases. */
 @Serializable

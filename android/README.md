@@ -43,7 +43,7 @@ Every call is a `suspend fun` and every stream a cold `Flow`. A failure is a `Ki
 | `visor.camera`, `visor.captures` | Photos, videos, the live camera, imports. |
 | `visor.band` | Gestures, status, motion on the wrist, vibration. |
 | `visor.display` | The teleprompter, layouts, Briefing cards. |
-| `visor.voice`, `visor.assistant`, `visor.notify` | Questions that name the app, speech, transcripts, tools for the model, conversations, when the wearer talks to the assistant, notifications. |
+| `visor.voice`, `visor.assistant`, `visor.notify` | Questions that name the app, speech, transcripts, questions of the app's own, tools for the model, conversations, when the wearer talks to the assistant, notifications. |
 | `visor.settings` | The glasses' settings. |
 | `RequestScopes` | The activity result contract that opens Visor's consent screen. |
 | `VoiceLaunch` | Reads the question that started your app by voice. |

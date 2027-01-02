@@ -77,7 +77,7 @@ import kotlinx.serialization.json.longOrNull
  */
 public class FakeVisor {
     /** The scopes the fake person granted: all of them at first. Taking one back ends the streams that need it. */
-    public var granted: Set<Scope> by Delegates.observable(setOf(Scope.STATE, Scope.PAIRS, Scope.INPUTS, Scope.MOTION, Scope.MICROPHONE, Scope.CAMERA, Scope.BAND, Scope.DISPLAY, Scope.VOICE, Scope.ASSISTANT, Scope.NOTIFY, Scope.SETTINGS, Scope.CONVERSATIONS, Scope.LISTENING)) { _, _, _ ->
+    public var granted: Set<Scope> by Delegates.observable(setOf(Scope.STATE, Scope.PAIRS, Scope.INPUTS, Scope.MOTION, Scope.MICROPHONE, Scope.CAMERA, Scope.BAND, Scope.DISPLAY, Scope.VOICE, Scope.ASSISTANT, Scope.NOTIFY, Scope.SETTINGS, Scope.CONVERSATIONS, Scope.QUESTIONS, Scope.LISTENING)) { _, _, _ ->
         dispatcher.recheck()
     }
 
@@ -275,6 +275,10 @@ public class FakeVisor {
         answer(Methods.ASSISTANT_TOOLS_ANSWER) { _, answer ->
             called(Methods.ASSISTANT_TOOLS_ANSWER.name)
             assistant.answered(answer)
+        }
+        answer(Methods.ASSISTANT_ASK) { _, question ->
+            called(Methods.ASSISTANT_ASK.name)
+            assistant.asked(question)
         }
         answer(Methods.ASSISTANT_HISTORY) { _, query ->
             called(Methods.ASSISTANT_HISTORY.name)

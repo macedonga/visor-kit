@@ -2,7 +2,7 @@
     "openrpc": "1.3.2",
     "info": {
         "title": "Visor Development Kit",
-        "version": "2",
+        "version": "3",
         "description": "Methods marked x-shell are answered only on the adb shell's socket."
     },
     "methods": [
@@ -496,6 +496,42 @@
             "x-since": 1
         },
         {
+            "name": "assistant.ask",
+            "summary": "Asks the assistant a question of the app's own and returns its answer as text.",
+            "paramStructure": "by-name",
+            "params": [
+                {
+                    "name": "text",
+                    "required": true,
+                    "schema": {
+                        "type": "string"
+                    }
+                },
+                {
+                    "name": "conversation",
+                    "required": false,
+                    "schema": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    }
+                }
+            ],
+            "result": {
+                "name": "result",
+                "schema": {
+                    "$ref": "#/components/schemas/AssistantTurn"
+                }
+            },
+            "x-scope": "questions",
+            "x-since": 3
+        },
+        {
             "name": "assistant.history",
             "summary": "Returns the questions asked of the assistant and its answers, newest first.",
             "paramStructure": "by-name",
@@ -914,6 +950,13 @@
                 },
                 {
                     "name": "keepBack",
+                    "required": false,
+                    "schema": {
+                        "type": "boolean"
+                    }
+                },
+                {
+                    "name": "keepTouches",
                     "required": false,
                     "schema": {
                         "type": "boolean"

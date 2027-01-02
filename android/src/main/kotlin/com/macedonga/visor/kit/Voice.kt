@@ -6,6 +6,7 @@ import com.macedonga.visor.kit.protocol.Listening
 import com.macedonga.visor.kit.protocol.Methods
 import com.macedonga.visor.kit.protocol.Notice
 import com.macedonga.visor.kit.protocol.NoticeRemoval
+import com.macedonga.visor.kit.protocol.Question
 import com.macedonga.visor.kit.protocol.Scope
 import com.macedonga.visor.kit.protocol.SpeakRequest
 import com.macedonga.visor.kit.protocol.ToolAnswer
@@ -68,6 +69,17 @@ public class Assistant internal constructor(private val visor: Visor) {
     /** The tool failed; [message] tells the model why. */
     public suspend fun fail(call: ToolCall, message: String): Unit =
         visor.call(Methods.ASSISTANT_TOOLS_ANSWER, ToolAnswer(call.id, message, error = true))
+
+    /**
+     * Asks the assistant [text], in a conversation of its own, and returns the turn with the answer, within about a
+     * minute. The glasses say nothing and need not be connected. Needs [Scope.QUESTIONS]. A Visor older than 4.10.0
+     * does not have it.
+     */
+    public suspend fun ask(text: String): AssistantTurn = visor.call(Methods.ASSISTANT_ASK, Question(text))
+
+    /** Goes on with [conversation], the [AssistantTurn.conversation] of an answer [ask] gave. */
+    public suspend fun ask(text: String, conversation: String): AssistantTurn =
+        visor.call(Methods.ASSISTANT_ASK, Question(text, conversation))
 
     /** Each question asked of the assistant with its answer, as it is answered. Needs [Scope.CONVERSATIONS]. */
     public val turns: Flow<AssistantTurn>

@@ -42,7 +42,7 @@ import kotlinx.coroutines.launch
 /** Every scope the app uses. Raw messages stay with the `visor` command and network clients. */
 val SCOPES: Set<Scope> = setOf(
     Scope.STATE, Scope.PAIRS, Scope.INPUTS, Scope.MOTION, Scope.MICROPHONE, Scope.CAMERA, Scope.BAND, Scope.DISPLAY,
-    Scope.VOICE, Scope.ASSISTANT, Scope.NOTIFY, Scope.SETTINGS, Scope.CONVERSATIONS, Scope.LISTENING,
+    Scope.VOICE, Scope.ASSISTANT, Scope.NOTIFY, Scope.SETTINGS, Scope.CONVERSATIONS, Scope.QUESTIONS, Scope.LISTENING,
 )
 
 /** One connection to Visor and what the app has said about it: the log every tab writes to. */

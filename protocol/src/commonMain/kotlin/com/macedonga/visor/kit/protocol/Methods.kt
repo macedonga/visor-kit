@@ -188,6 +188,20 @@ public object Methods {
     )
 
     /**
+     * Answers with the turn once the assistant answered, within about a minute. The glasses say nothing and need not be
+     * connected. Visor keeps the turn with the person's own. Fails with [ErrorCode.INVALID_PARAMS] for empty text or
+     * text over [Question.MAX_LENGTH] characters, and with the reason `not_found` for a conversation the app did not
+     * start or the person deleted; with [ErrorCode.UNSUPPORTED] and the reason `no_model` when the person set up no
+     * model; with [ErrorCode.BUSY] while the app's last question still waits; and with [ErrorCode.FAILED] when the model
+     * did not answer.
+     */
+    public val ASSISTANT_ASK: Method<Question, AssistantTurn> = Method(
+        "assistant.ask", Scope.QUESTIONS, 3,
+        "Asks the assistant a question of the app's own and returns its answer as text.",
+        Question.serializer(), AssistantTurn.serializer(),
+    )
+
+    /**
      * The turns kept on the phone, newest first. Visor keeps them until the person deletes them. Fails with
      * [ErrorCode.INVALID_PARAMS] for a limit outside 1 to [HistoryQuery.MAX_LIMIT].
      */
@@ -256,7 +270,7 @@ public object Methods {
         DISPLAY_PROMPTER_SHOW, DISPLAY_PROMPTER_CLOSE, DISPLAY_LAYOUT_SHOW, DISPLAY_LAYOUT_CLOSE,
         DISPLAY_CARDS_SET, DISPLAY_CARDS_REMOVE,
         VOICE_REPLY, VOICE_SPEAK,
-        ASSISTANT_TOOLS_ANSWER, ASSISTANT_HISTORY,
+        ASSISTANT_TOOLS_ANSWER, ASSISTANT_ASK, ASSISTANT_HISTORY,
         NOTIFY_POST, NOTIFY_REMOVE,
         SETTINGS_LIST, SETTINGS_GET, SETTINGS_SET,
         RAW_SEND,
@@ -281,7 +295,9 @@ public object Topics {
 
     /**
      * Each touch of the touchpad and each press of a button, as the glasses report it to the phone. The glasses still
-     * act on it as they always do: a tap still pauses the music.
+     * act on it as they always do: a tap still pauses the music, unless the request keeps it. The Display's touches, the
+     * band's and kept ones need the glasses set up for apps, which Visor asks the person once: the stream ends with
+     * REFUSED, reason `setup_declined`, when they say no.
      */
     public val GLASSES_INPUTS: Topic<InputsRequest, GlassesInput> = Topic(
         "glasses.inputs", Scope.INPUTS, 1,

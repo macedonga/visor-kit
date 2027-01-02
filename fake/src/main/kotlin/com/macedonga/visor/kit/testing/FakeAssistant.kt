@@ -7,12 +7,14 @@ import com.macedonga.visor.kit.protocol.HistoryQuery
 import com.macedonga.visor.kit.protocol.Listening
 import com.macedonga.visor.kit.protocol.ListeningStart
 import com.macedonga.visor.kit.protocol.Notice
+import com.macedonga.visor.kit.protocol.Question
 import com.macedonga.visor.kit.protocol.SpeakRequest
 import com.macedonga.visor.kit.protocol.ToolAnswer
 import com.macedonga.visor.kit.protocol.ToolCall
 import com.macedonga.visor.kit.protocol.ToolSpec
 import com.macedonga.visor.kit.protocol.Transcript
 import com.macedonga.visor.kit.protocol.TranscriptRequest
+import com.macedonga.visor.kit.protocol.TurnSource
 import com.macedonga.visor.kit.protocol.VoiceReply
 import com.macedonga.visor.kit.protocol.VoiceRequest
 import com.macedonga.visor.kit.server.Phrases
@@ -132,7 +134,7 @@ public class FakeAssistant internal constructor() {
 
     private val _history = MutableStateFlow<List<AssistantTurn>>(emptyList())
 
-    /** Every turn [turn] made, oldest first. */
+    /** Every turn [turn] made or an app asked, oldest first. */
     public val history: StateFlow<List<AssistantTurn>> = _history.asStateFlow()
     private val answeredTurns = MutableSharedFlow<AssistantTurn>(extraBufferCapacity = 64)
 
@@ -159,6 +161,28 @@ public class FakeAssistant internal constructor() {
     /** The wearer asks [question] and the assistant answers [answer]: apps that watch the turns get it. */
     public fun turn(question: String, answer: String): AssistantTurn {
         val turn = AssistantTurn("turn-${ids.incrementAndGet()}", System.currentTimeMillis(), question, answer, conversation = "fake")
+        _history.update { it + turn }
+        answeredTurns.tryEmit(turn)
+        return turn
+    }
+
+    /** What the assistant says to a question an app asks. Null when no model is set up, as the app then hears. */
+    public var model: ((question: String) -> String)? = { "The fake assistant heard: $it" }
+
+    internal fun asked(question: Question): AssistantTurn {
+        val text = question.text.trim()
+        if (text.isEmpty() || text.length > Question.MAX_LENGTH) {
+            throw KitException(ErrorCode.INVALID_PARAMS, "The question must hold 1 to ${Question.MAX_LENGTH} characters.")
+        }
+        val conversation = question.conversation
+        if (conversation != null && _history.value.none { it.conversation == conversation && it.source == TurnSource.APP }) {
+            throw KitException(ErrorCode.INVALID_PARAMS, "The app has no conversation $conversation.", reason = "not_found")
+        }
+        val answer = (model ?: throw KitException(ErrorCode.UNSUPPORTED, "No model is set up.", reason = "no_model"))(text)
+        val id = "turn-${ids.incrementAndGet()}"
+        val turn = AssistantTurn(
+            id, System.currentTimeMillis(), text, answer, source = TurnSource.APP, conversation = conversation ?: "conversation-$id",
+        )
         _history.update { it + turn }
         answeredTurns.tryEmit(turn)
         return turn

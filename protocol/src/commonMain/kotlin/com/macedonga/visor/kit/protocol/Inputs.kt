@@ -107,13 +107,20 @@ public class InputsRequest @KitInternal constructor(
      * Display stays on the app's screen. Only the Display can; on other glasses the glasses still act on it.
      */
     public val keepBack: Boolean = false,
+    /**
+     * True to keep a tap and a hold on the touchpad for the app: they come here as ever, and the glasses no longer pause
+     * the music or start the assistant with them. They still act on swipes, and on double and triple taps. Only glasses
+     * without a display can, with Visor 4.10.0 or later on an Android phone; elsewhere they act on every touch.
+     */
+    public val keepTouches: Boolean = false,
 ) {
     /** Sets an [InputsRequest]'s fields. */
     public class Builder {
         public var sources: List<InputSource>? = null
         public var keepBack: Boolean = false
+        public var keepTouches: Boolean = false
 
-        public fun build(): InputsRequest = InputsRequest(sources, keepBack)
+        public fun build(): InputsRequest = InputsRequest(sources, keepBack, keepTouches)
     }
 }
 
